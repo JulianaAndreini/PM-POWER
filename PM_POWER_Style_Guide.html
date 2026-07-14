@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PM Power — Design System da Landing Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ---- PRIMÁRIA ---- */
+  --azul-pm:#084D82;
+  --preto:#000000;
+  --branco:#FFFFFF;
+
+  /* ---- SECUNDÁRIA / SUPERFÍCIES ---- */
+  --grafite:#1D1D1D;
+  --grafite-elevado:#262626;
+  --azul-ardosia:#263B50;
+  --prata:#A6A6A6;
+  --nevoa:#C9CDD2;
+
+  /* ---- SUPORTE / ACENTO ---- */
+  --lima:#E1EB7B;
+  --oliva:#2F3124;
+  --azul-profundo:#063A63;
+  --azul-claro:#2E7BB8;
+  --erro:#E5484D;
+  --desabilitado:#6B6B6B;
+
+  /* ---- RAIO ---- */
+  --r-input:4px; --r-btn:6px; --r-tag:8px; --r-card:16px; --r-hero:20px; --r-pill:999px;
+
+  /* ---- SOMBRA ---- */
+  --sh-sm:0 2px 8px rgba(0,0,0,.40);
+  --sh-md:0 8px 24px rgba(0,0,0,.45);
+  --sh-lg:0 16px 48px rgba(0,0,0,.55);
+  --glow-azul:0 8px 24px rgba(8,77,130,.45);
+  --glow-lima:0 8px 28px rgba(225,235,123,.28);
+
+  /* ---- ESPAÇO (base 8) ---- */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
+
+  --borda:1px solid rgba(255,255,255,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--grafite);color:var(--branco);font-family:'Poppins',sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Chevron de assinatura */
+.chev{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.chev svg{position:absolute;opacity:.14}
+
+/* Cabeçalho do guia */
+header{position:relative;padding:var(--s9) 0 var(--s8);background:var(--preto);overflow:hidden}
+.eyebrow{font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--prata)}
+h1.display{font-family:'Anton',sans-serif;font-size:clamp(40px,7vw,76px);line-height:.95;text-transform:uppercase;transform:skewX(-8deg);color:var(--azul-pm);letter-spacing:.01em}
+h1.display .metodo{display:block;font-family:'Poppins',sans-serif;font-weight:300;font-size:clamp(20px,3vw,34px);letter-spacing:.3em;color:var(--prata);transform:skewX(8deg);margin-bottom:4px}
+header p{color:var(--nevoa);max-width:60ch;margin-top:var(--s5)}
+
+section{padding:var(--s9) 0;position:relative}
+section:nth-of-type(even){background:var(--azul-ardosia)}
+.num{font-family:'Anton',sans-serif;font-size:13px;letter-spacing:.2em;color:var(--lima);text-transform:uppercase}
+h2{font-weight:700;font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin:var(--s2) 0 var(--s3)}
+.sub{color:var(--prata);max-width:70ch;margin-bottom:var(--s7)}
+h3{font-weight:600;font-size:20px;line-height:1.3;margin-bottom:var(--s3)}
+h4{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--prata);margin:var(--s7) 0 var(--s4)}
+
+/* ---------- CORES ---------- */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--s4)}
+.sw{border-radius:var(--r-card);overflow:hidden;border:var(--borda);background:var(--grafite-elevado)}
+.sw .chip{height:92px}
+.sw .meta{padding:var(--s3) var(--s4) var(--s4)}
+.sw b{display:block;font-weight:600;font-size:14px}
+.sw code{font-family:ui-monospace,monospace;font-size:12px;color:var(--lima)}
+.sw span{display:block;font-size:12px;color:var(--prata);line-height:1.45;margin-top:6px}
+
+.ratio{display:flex;height:56px;border-radius:var(--r-tag);overflow:hidden;margin-top:var(--s5);font-size:11px;font-weight:600;letter-spacing:.08em}
+.ratio div{display:flex;align-items:center;justify-content:center}
+
+.rule{display:flex;gap:var(--s3);padding:var(--s4);border-left:3px solid var(--lima);background:rgba(255,255,255,.04);border-radius:0 var(--r-tag) var(--r-tag) 0;margin-top:var(--s4);font-size:14px;color:var(--nevoa)}
+.rule b{color:var(--branco);font-weight:600}
+
+/* ---------- TIPOGRAFIA ---------- */
+.typerow{display:grid;grid-template-columns:150px 1fr;gap:var(--s5);padding:var(--s5) 0;border-bottom:var(--borda);align-items:baseline}
+.typerow .spec{font-size:12px;color:var(--prata);line-height:1.6;font-family:ui-monospace,monospace}
+.t-h0{font-family:'Anton',sans-serif;font-size:56px;line-height:.95;text-transform:uppercase;transform:skewX(-8deg);color:var(--azul-pm)}
+.t-h1{font-weight:700;font-size:44px;line-height:1.15}
+.t-h2{font-weight:700;font-size:34px;line-height:1.2}
+.t-h3{font-weight:600;font-size:22px;line-height:1.3}
+.t-eyebrow{font-weight:500;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--prata)}
+.t-bodyl{font-weight:400;font-size:20px;line-height:1.6;color:var(--nevoa)}
+.t-body{font-weight:400;font-size:17px;line-height:1.65;color:var(--nevoa)}
+.t-small{font-size:13px;color:var(--prata)}
+.t-price{font-family:'Anton',sans-serif;font-size:44px;transform:skewX(-8deg);display:inline-block}
+.t-body em{font-style:normal;font-weight:600;color:var(--branco)}
+
+/* ---------- BOTÕES ---------- */
+.btns{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:center}
+.btn{font-family:'Poppins',sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:0 36px;height:56px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-btn);border:none;cursor:pointer;transition:all .2s ease;text-decoration:none}
+.btn:focus-visible{outline:2px solid var(--lima);outline-offset:3px}
+.btn-1{background:var(--azul-pm);color:var(--branco)}
+.btn-1:hover{background:var(--azul-profundo);transform:translateY(-2px);box-shadow:var(--glow-azul)}
+.btn-2{background:transparent;color:var(--branco);border:1.5px solid rgba(255,255,255,.55)}
+.btn-2:hover{background:rgba(255,255,255,.08);border-color:var(--branco)}
+.btn-3{background:var(--lima);color:#0F1211}
+.btn-3:hover{transform:translateY(-2px);box-shadow:var(--glow-lima)}
+.btn-ghost{background:none;color:var(--branco);padding:0;height:auto;border-bottom:1px solid transparent}
+.btn-ghost:hover{color:var(--lima);border-color:var(--lima)}
+.btn-off{background:var(--grafite-elevado);color:var(--desabilitado);cursor:not-allowed}
+.btn-note{font-size:13px;color:var(--prata);margin-top:var(--s3)}
+
+/* ---------- FORM ---------- */
+.form{max-width:420px;background:var(--grafite-elevado);padding:var(--s6);border-radius:var(--r-card);border:var(--borda);box-shadow:var(--sh-md)}
+label{display:block;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--prata);margin-bottom:var(--s2)}
+.field{margin-bottom:var(--s5)}
+input[type=text],input[type=email],input[type=tel]{width:100%;height:52px;background:rgba(255,255,255,.04);border:1px solid #3A3A3A;border-radius:var(--r-input);color:var(--branco);font-family:'Poppins',sans-serif;font-size:16px;padding:0 16px;transition:all .18s}
+input::placeholder{color:#7C7C7C}
+input:focus{outline:none;border-color:var(--azul-claro);box-shadow:0 0 0 3px rgba(8,77,130,.35)}
+input.err{border-color:var(--erro)}
+.msg-err{color:var(--erro);font-size:13px;margin-top:6px;display:block}
+.form .btn{width:100%;padding:0}
+
+/* quiz cards */
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--s3)}
+.qopt{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.14);border-radius:var(--r-tag);padding:var(--s4) var(--s5);cursor:pointer;transition:all .18s;text-align:left}
+.qopt:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06)}
+.qopt.on{border:2px solid var(--lima);background:rgba(8,77,130,.35)}
+.qopt small{display:block;color:var(--prata);font-size:12px;margin-top:4px}
+.qopt strong{font-weight:600;font-size:16px}
+
+/* ---------- CARDS ---------- */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s5)}
+.card{background:var(--grafite-elevado);border:var(--borda);border-radius:var(--r-card);padding:var(--s6);box-shadow:var(--sh-md)}
+.card p{color:var(--prata);font-size:15px}
+.card-azul{background:var(--azul-pm);border:none;border-radius:var(--r-hero)}
+.card-azul p{color:rgba(255,255,255,.85)}
+
+/* fase = escada de intensidade */
+.fase{position:relative;overflow:hidden}
+.fase .bar{height:4px;border-radius:var(--r-pill);width:44px;margin-bottom:var(--s4)}
+.f1 .bar{background:var(--azul-claro);width:33%}
+.f2 .bar{background:var(--azul-pm);width:66%}
+.f3 .bar{background:var(--lima);width:100%}
+.f3{border-color:rgba(225,235,123,.35)}
+.fase .lvl{font-family:'Anton',sans-serif;font-size:12px;letter-spacing:.2em;color:var(--prata)}
+
+/* card claro (planilha) */
+.card-claro{background:var(--branco);color:#111;border-radius:var(--r-hero);display:flex;overflow:hidden;box-shadow:var(--sh-lg)}
+.card-claro .side{background:var(--azul-pm);width:64px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.card-claro .side span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:13px;letter-spacing:.18em;color:var(--lima)}
+.card-claro .body{padding:var(--s5) var(--s6)}
+.card-claro h3{color:#111;margin-bottom:var(--s3);font-size:17px;letter-spacing:.02em}
+.card-claro ul{list-style:none;font-size:14px;color:#3A3A3A;line-height:2}
+.card-claro li::before{content:"•";color:var(--azul-pm);font-weight:700;margin-right:8px}
+
+/* preço */
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s4);align-items:center}
+.price-card{background:var(--grafite-elevado);border:var(--borda);border-radius:var(--r-card);padding:var(--s6) var(--s5);text-align:center}
+.price-card .val{font-family:'Anton',sans-serif;font-size:38px;transform:skewX(-8deg);display:inline-block;margin:var(--s3) 0}
+.price-card.combo{background:var(--azul-pm);border:2px solid var(--lima);transform:scale(1.05);box-shadow:var(--sh-lg);position:relative;z-index:2}
+.price-card.combo .val{color:var(--lima);font-size:46px}
+.price-card .old{color:var(--prata);text-decoration:line-through;font-size:14px}
+.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--lima);color:#0F1211;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:var(--r-pill);white-space:nowrap}
+.price-card .btn{width:100%;padding:0;height:50px;font-size:13px;margin-top:var(--s4)}
+
+/* prova */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--s5);text-align:center}
+.stat .n{font-family:'Anton',sans-serif;font-size:40px;color:var(--branco);transform:skewX(-8deg);display:inline-block}
+.stat .l{font-size:13px;color:var(--prata);letter-spacing:.06em}
+.quote{background:var(--grafite);border-left:3px solid var(--lima);border-radius:0 var(--r-tag) var(--r-tag) 0;padding:var(--s5)}
+.quote p{font-size:15px;color:var(--nevoa)}
+.quote cite{display:block;margin-top:var(--s3);font-style:normal;font-size:13px;color:var(--prata)}
+
+/* faq */
+.faq details{border-bottom:1px solid rgba(255,255,255,.10)}
+.faq summary{list-style:none;cursor:pointer;padding:var(--s5) 0;font-weight:500;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:var(--s4)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:'Anton',sans-serif;color:var(--lima);font-size:22px;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 0 var(--s5);color:var(--prata);font-size:15px;max-width:70ch}
+
+/* espaçamento */
+.spacescale{display:flex;gap:var(--s3);align-items:flex-end;flex-wrap:wrap}
+.spacescale div{text-align:center}
+.spacescale i{display:block;background:var(--lima);border-radius:2px;margin-bottom:6px}
+.spacescale small{font-size:11px;color:var(--prata);font-family:ui-monospace,monospace}
+
+/* sombras */
+.shadows{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s5)}
+.shbox{height:90px;background:var(--grafite-elevado);border-radius:var(--r-card);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--prata);font-family:ui-monospace,monospace}
+
+/* estrutura */
+.flow{display:grid;gap:var(--s2)}
+.step{display:grid;grid-template-columns:44px 1fr;gap:var(--s4);align-items:center;background:rgba(255,255,255,.03);border:var(--borda);border-left:3px solid var(--azul-pm);border-radius:0 var(--r-tag) var(--r-tag) 0;padding:var(--s3) var(--s4)}
+.step.key{border-left-color:var(--lima);background:rgba(225,235,123,.06)}
+.step .i{font-family:'Anton',sans-serif;color:var(--prata);font-size:15px}
+.step .t{font-weight:600;font-size:15px}
+.step .d{font-size:13px;color:var(--prata)}
+footer{padding:var(--s8) 0;background:var(--preto);text-align:center;color:var(--prata);font-size:13px}
+@media(max-width:640px){
+  .typerow{grid-template-columns:1fr;gap:var(--s2)}
+  .t-h0{font-size:38px}.t-h1{font-size:30px}.t-h2{font-size:25px}
+  .price-card.combo{transform:none}
+  section{padding:var(--s8) 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="chev">
+    <svg width="620" height="620" style="top:-140px;right:-120px" viewBox="0 0 100 100" fill="none">
+      <path d="M20 8 L62 50 L20 92" stroke="#E1EB7B" stroke-width="17" fill="none"/>
+    </svg>
+  </div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="eyebrow">Design System · Landing Page</div>
+    <h1 class="display"><span class="metodo">MÉTODO</span>PM POWER</h1>
+    <p>Base visual e estrutural da LP do Pack de Treinos. Todos os valores foram extraídos dos materiais gráficos e do site atual do Pék — nada aqui é decoração: cada regra existe para o cara entender o produto em segundos e querer comprar.</p>
+  </div>
+</header>
+
+<!-- 01 CORES -->
+<section>
+  <div class="wrap">
+    <div class="num">01 — Cores</div>
+    <h2>Paleta</h2>
+    <p class="sub">Três cores fazem o trabalho todo. O azul constrói, o grafite sustenta, o lima decide.</p>
+
+    <h4>Primária — a marca</h4>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#084D82"></div><div class="meta"><b>Azul PM Power</b><code>#084D82</code><span>Cor-assinatura. Títulos de impacto, botões primários, cards de oferta, blocos de seção.</span></div></div>
+      <div class="sw"><div class="chip" style="background:#000000"></div><div class="meta"><b>Preto Profundo</b><code>#000000</code><span>Hero, overlays sobre foto, footer. Nunca como fundo de seção de leitura longa.</span></div></div>
+      <div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><b>Branco</b><code>#FFFFFF</code><span>Texto principal e cards de conteúdo (planilha de treino).</span></div></div>
+    </div>
+
+    <h4>Secundária — superfícies e estrutura</h4>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#1D1D1D"></div><div class="meta"><b>Grafite</b><code>#1D1D1D</code><span>Fundo base do site. É o "papel".</span></div></div>
+      <div class="sw"><div class="chip" style="background:#262626"></div><div class="meta"><b>Grafite Elevado</b><code>#262626</code><span>Cards sobre o fundo base. Elevação por cor, não por sombra.</span></div></div>
+      <div class="sw"><div class="chip" style="background:#263B50"></div><div class="meta"><b>Azul Ardósia</b><code>#263B50</code><span>Seção alternada. Cria ritmo sem quebrar a paleta.</span></div></div>
+      <div class="sw"><div class="chip" style="background:#A6A6A6"></div><div class="meta"><b>Prata</b><code>#A6A6A6</code><span>Kickers, legendas, respostas de FAQ, microcopy.</span></div></div>
+      <div class="sw"><div class="chip" style="background:#C9CDD2"></div><div class="meta"><b>Névoa</b><code>#C9CDD2</code><span>Corpo de texto. Menos agressivo que branco puro em bloco.</span></div></div>
+    </div>
+
+    <h4>Suporte — acento e sistema</h4>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#E1EB7B"></div><div class="meta"><b>Lima Elétrico</b><code>#E1EB7B</code><span>A cor da decisão. Ícones, checks, selo, e <b>um único botão</b> na página.</span></div></div>
+      <div class="sw"><div class="chip" style="background:#2F3124"></div><div class="meta"><b>Oliva Sombra</b><code>#2F3124</code><span>Lima a 12% sobre preto. É o chevron de fundo — textura, nunca conteúdo.</span></div></div>
+      <div class="sw"><div class="chip" style="background:#063A63"></div><div class="meta"><b>Azul Profundo</b><code>#063A63</code><span>Hover e pressed do botão primário.</span></div></div>
+      <div class="sw"><div class="chip" style="background:#2E7BB8"></div><div class="meta"><b>Azul Claro</b><code>#2E7BB8</code><span>Foco de input, links, Fase Iniciante.</span></div></div>
+      <div class="sw"><div class="chip" style="background:#E5484D"></div><div class="meta"><b>Erro</b><code>#E5484D</code><span>Só validação de formulário. Nunca decorativo.</span></div></div>
+    </div>
+
+    <h4>Proporção de uso na tela</h4>
+    <div class="ratio">
+      <div style="flex:60;background:#1D1D1D;color:#A6A6A6">60% ESCURO</div>
+      <div style="flex:25;background:#084D82;color:#fff">25% AZUL</div>
+      <div style="flex:10;background:#C9CDD2;color:#111">10% TEXTO</div>
+      <div style="flex:5;background:#E1EB7B;color:#0F1211">5%</div>
+    </div>
+
+    <div class="rule"><b>Regra do lima:</b> no máximo 5% da tela. Se ele aparecer duas vezes na mesma dobra, uma das duas sai. É o que separa "chamativo" de "premium".</div>
+    <div class="rule"><b>Regra de contraste:</b> azul <code style="color:var(--lima)">#084D82</code> sobre preto tem contraste baixo (~2,4:1). Só funciona em display gigante, como na logo. Nunca use azul como texto abaixo de 24px sobre fundo escuro.</div>
+    <div class="rule"><b>Fases:</b> substituí o semáforo 🟢🟡🔴 por escada de intensidade — Azul Claro → Azul PM → Lima. Vermelho comunica risco, e a fase avançada precisa comunicar recompensa.</div>
+  </div>
+</section>
+
+<!-- 02 TIPOGRAFIA -->
+<section>
+  <div class="wrap">
+    <div class="num">02 — Tipografia</div>
+    <h2>Duas famílias, seis papéis</h2>
+    <p class="sub"><b>Anton</b> (inclinada -8°) reproduz a condensada itálica da logo — é a voz de força. <b>Poppins</b> é a geométrica que já está em todo o material e no site — é a voz que explica. Nada além dessas duas.</p>
+
+    <div class="typerow"><div class="spec">H0 · DISPLAY<br>Anton · 72/44px<br>LH .95 · skew -8°<br>uppercase</div><div class="t-h0">PM Power</div></div>
+    <div class="typerow"><div class="spec">EYEBROW<br>Poppins 500 · 13px<br>tracking .18em<br>uppercase · prata</div><div class="t-eyebrow">Método · Por Pék Manzano</div></div>
+    <div class="typerow"><div class="spec">H1 · HERO<br>Poppins 700 · 48/32px<br>LH 1.15</div><div class="t-h1">Seu problema não é falta de treino. É falta de treino certo.</div></div>
+    <div class="typerow"><div class="spec">H2 · SEÇÃO<br>Poppins 700 · 36/26px<br>LH 1.2</div><div class="t-h2">A lógica muda tudo.</div></div>
+    <div class="typerow"><div class="spec">H3 · CARD<br>Poppins 600 · 24/20px<br>LH 1.3</div><div class="t-h3">Fase Intermediária — Upper/Lower</div></div>
+    <div class="typerow"><div class="spec">BODY L<br>Poppins 400 · 20/17px<br>LH 1.6 · névoa</div><div class="t-bodyl">O sistema de treino que o Pék usa com seus alunos, agora em 3 fases.</div></div>
+    <div class="typerow"><div class="spec">BODY<br>Poppins 400 · 17/16px<br>LH 1.65 · máx 68ch</div><div class="t-body">Treinar sem planejamento é como dirigir sem destino: você gasta energia, mas <em>não chega a lugar nenhum</em>.</div></div>
+    <div class="typerow"><div class="spec">SMALL<br>Poppins 400 · 13px<br>prata</div><div class="t-small">Acesso imediato após a compra • Planilhas + vídeos • Sem mensalidade</div></div>
+    <div class="typerow"><div class="spec">PREÇO<br>Anton · 44/36px<br>skew -8°</div><div><span class="t-price">R$ 147</span></div></div>
+
+    <div class="rule"><b>Ênfase no corpo:</b> peso 600 em branco. Nunca itálico, nunca lima, nunca azul — o site atual já faz isso certo ("<em>não vê resultado</em>").</div>
+    <div class="rule"><b>Anton nunca vira parágrafo.</b> Ela existe para 4 coisas: logo, título de hero, número de fase e preço. Fora disso, Poppins.</div>
+    <div class="rule"><b>Caixa alta</b> só em eyebrow, botão e display. Título de seção em caixa alta cansa e derruba a leitura no mobile.</div>
+  </div>
+</section>
+
+<!-- 03 COMPONENTES -->
+<section>
+  <div class="wrap">
+    <div class="num">03 — Componentes</div>
+    <h2>Botões</h2>
+    <p class="sub">Três níveis, uma hierarquia de conversão. O lima aparece <b>uma vez por página</b> — no botão do pacote completo.</p>
+
+    <div class="btns">
+      <button class="btn btn-1">Quero só a Fase 1 — R$ 67</button>
+      <button class="btn btn-3">Quero as 3 fases — R$ 147</button>
+      <button class="btn btn-2">Ver o método</button>
+      <a href="#" class="btn btn-ghost">Como funciona a garantia?</a>
+      <button class="btn btn-off" disabled>Processando…</button>
+    </div>
+    <p class="btn-note">Altura 56px (desktop) / 52px (mobile) · raio 6px · Poppins 600 · 15px · tracking .08em · uppercase<br>Hover: escurece + sobe 2px + glow. Foco: contorno lima 2px, offset 3px. Mobile: largura 100%.</p>
+
+    <div class="rule"><b>Verbo único:</b> todo CTA de compra começa com "Quero". Repetição de vocabulário reduz atrito — o cara não reaprende a página a cada rolagem.</div>
+
+    <h4>Formulário e captura</h4>
+    <div class="grid3" style="align-items:start">
+      <div class="form">
+        <div class="field">
+          <label for="n">Nome</label>
+          <input id="n" type="text" placeholder="Como te chamam">
+        </div>
+        <div class="field">
+          <label for="w">WhatsApp</label>
+          <input id="w" type="tel" placeholder="(48) 90000-0000">
+        </div>
+        <div class="field">
+          <label for="e">E-mail</label>
+          <input id="e" type="email" class="err" placeholder="voce@email.com" value="voce@email">
+          <span class="msg-err">Falta o domínio depois do @.</span>
+        </div>
+        <button class="btn btn-1">Receber o método</button>
+        <p class="btn-note" style="text-align:center">Acesso imediato • Garantia de 7 dias</p>
+      </div>
+
+      <div style="grid-column:span 2">
+        <h3 style="font-size:16px;color:var(--prata);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:12px">Quiz de fase — cards selecionáveis, não radio button</h3>
+        <div class="quiz" style="margin-top:16px">
+          <button class="qopt"><strong>Nunca treinei sério</strong><small>ou parei há mais de 6 meses</small></button>
+          <button class="qopt on"><strong>Treino há 1–2 anos</strong><small>mas travei no mesmo resultado</small></button>
+          <button class="qopt"><strong>Treino pesado</strong><small>e quero treinar como atleta</small></button>
+        </div>
+        <p class="btn-note">Estado selecionado: borda lima 2px + fundo azul 35%. Área de clique inteira, nunca só a bolinha.</p>
+        <div class="rule" style="margin-top:24px"><b>Máximo 3 campos.</b> Nome, WhatsApp, e-mail. Cada campo extra derruba conversão — e aqui não existe motivo para pedir mais.</div>
+        <div class="rule"><b>Input com 16px</b> de fonte. Abaixo disso o iOS dá zoom automático e quebra o layout.</div>
+      </div>
+    </div>
+
+    <h4>Cards</h4>
+    <div class="grid3">
+      <div class="card fase f1"><div class="bar"></div><div class="lvl">FASE 01</div><h3>Iniciante — Full Body</h3><p>3x por semana. Criar consistência, aprender execução, ativar ganho de massa.</p></div>
+      <div class="card fase f2"><div class="bar"></div><div class="lvl">FASE 02</div><h3>Intermediária — Upper/Lower</h3><p>4x por semana. Mais volume, mais intensidade, drop sets para quebrar platô.</p></div>
+      <div class="card fase f3"><div class="bar"></div><div class="lvl">FASE 03</div><h3>Avançada — PM Power</h3><p>Push/pull/legs. Séries de força, rest pause e drop set. Treino de atleta.</p></div>
+    </div>
+    <p class="btn-note">A barra de progresso no topo do card faz o olho ler as fases como <b>uma escada</b>, não como três produtos avulsos. É o que empurra para o combo.</p>
+
+    <div style="margin-top:32px" class="grid3">
+      <div class="card-claro" style="grid-column:span 2">
+        <div class="side"><span>TREINO A</span></div>
+        <div class="body">
+          <h3>PEITO E TRÍCEPS</h3>
+          <ul><li>Supino Reto: 4x de 8-12</li><li>Crucifixo com Halteres: 3x de 12</li><li>Tríceps Pulley: 3x de 12</li></ul>
+        </div>
+      </div>
+      <div class="card card-azul"><h3>Card de destaque</h3><p>Fundo azul, raio 20px, sem borda. Para blocos de virada e reforço de oferta.</p></div>
+    </div>
+    <p class="btn-note">O card claro com faixa lateral azul e rótulo vertical é <b>o elemento de assinatura da marca</b> — já existe no material da planilha. Reaproveitar na LP conecta a página ao produto entregue.</p>
+
+    <h4>Oferta</h4>
+    <div class="pricing">
+      <div class="price-card"><h3 style="font-size:15px;color:var(--prata)">Fase Iniciante</h3><div class="val">R$ 67</div><button class="btn btn-1">Quero a Fase 1</button></div>
+      <div class="price-card"><h3 style="font-size:15px;color:var(--prata)">Fase Intermediário</h3><div class="val">R$ 67</div><button class="btn btn-1">Quero a Fase 2</button></div>
+      <div class="price-card combo"><span class="badge">Mais escolhido</span><h3 style="font-size:15px;color:rgba(255,255,255,.8)">Pacote Completo · 3 fases</h3><div class="old">De R$ 201</div><div class="val">R$ 147</div><button class="btn btn-3">Quero as 3 fases</button></div>
+      <div class="price-card"><h3 style="font-size:15px;color:var(--prata)">Fase Avançado</h3><div class="val">R$ 67</div><button class="btn btn-1">Quero a Fase 3</button></div>
+    </div>
+    <p class="btn-note">O combo é o <b>único</b> card em escala 1.05, o único com borda lima, o único com badge e o único com botão lima. Quatro sinais convergindo no mesmo lugar — a escolha fica óbvia sem precisar forçar.</p>
+
+    <h4>Prova</h4>
+    <div class="stats" style="margin-bottom:32px">
+      <div class="stat"><div class="n">+50</div><div class="l">alunos acompanhados</div></div>
+      <div class="stat"><div class="n">2016</div><div class="l">personal desde</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">fases de evolução</div></div>
+      <div class="stat"><div class="n">7</div><div class="l">dias de garantia</div></div>
+    </div>
+    <div class="quote"><p>Não é treino genérico de internet. É a lógica que o Pék usa com os alunos que acompanha pessoalmente — organizada pra você aplicar sozinho, na ordem certa.</p><cite>Depoimento — borda lima 3px à esquerda</cite></div>
+
+    <h4>FAQ</h4>
+    <div class="faq">
+      <details open><summary>É acompanhamento individual com o Pék?</summary><p>Não. É o método estruturado em planilha e vídeo. Para acompanhamento individual, existe a consultoria 1:1.</p></details>
+      <details><summary>Serve pra iniciante que nunca treinou?</summary><p>Sim. O pacote começa na fase iniciante e evolui com você.</p></details>
+      <details><summary>Por quanto tempo tenho acesso?</summary><p>Acesso vitalício ao material.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 04 ESTÉTICA -->
+<section>
+  <div class="wrap">
+    <div class="num">04 — Estética</div>
+    <h2>Regras, sombras e espaçamento</h2>
+    <p class="sub">Numa interface escura, sombra quase não aparece. A elevação vem de cor e borda — a sombra só ancora.</p>
+
+    <h4>Escala de espaçamento — base 8px</h4>
+    <div class="spacescale">
+      <div><i style="width:4px;height:4px"></i><small>4</small></div>
+      <div><i style="width:8px;height:8px"></i><small>8</small></div>
+      <div><i style="width:12px;height:12px"></i><small>12</small></div>
+      <div><i style="width:16px;height:16px"></i><small>16</small></div>
+      <div><i style="width:24px;height:24px"></i><small>24</small></div>
+      <div><i style="width:32px;height:32px"></i><small>32</small></div>
+      <div><i style="width:48px;height:48px"></i><small>48</small></div>
+      <div><i style="width:64px;height:64px"></i><small>64</small></div>
+      <div><i style="width:96px;height:96px"></i><small>96</small></div>
+      <div><i style="width:128px;height:128px"></i><small>128</small></div>
+    </div>
+    <p class="btn-note">Padding de seção: <b>96px</b> desktop / <b>56px</b> mobile. Seção de oferta: <b>128px</b> — respiro extra antes da decisão.<br>Container 1120–1200px · gutter 24px · 12 colunas · mobile 1 coluna com 20px lateral.</p>
+
+    <h4>Sombras</h4>
+    <div class="shadows">
+      <div class="shbox" style="box-shadow:var(--sh-sm)">sm · 0 2px 8px /.40</div>
+      <div class="shbox" style="box-shadow:var(--sh-md)">md · card</div>
+      <div class="shbox" style="box-shadow:var(--sh-lg)">lg · oferta</div>
+      <div class="shbox" style="box-shadow:var(--glow-azul);background:var(--azul-pm);color:#fff">glow azul · hover</div>
+      <div class="shbox" style="box-shadow:var(--glow-lima);background:var(--lima);color:#0F1211">glow lima · CTA final</div>
+    </div>
+
+    <h4>Raio de canto</h4>
+    <p class="btn-note"><b>4px</b> input · <b>6px</b> botão · <b>8px</b> tag e opção de quiz · <b>16px</b> card padrão · <b>20px</b> card de destaque e planilha · <b>999px</b> badge.<br>Consistência de raio é o que faz uma página parecer feita por alguém, não montada por partes.</p>
+
+    <h4>Fotografia e overlay</h4>
+    <div class="rule"><b>Texto nunca encosta em foto crua.</b> Sempre overlay: gradiente 180° de <code style="color:var(--lima)">rgba(0,0,0,.15)</code> a <code style="color:var(--lima)">rgba(0,0,0,.85)</code>, ou preto sólido a 55% quando o texto for central.</div>
+    <div class="rule"><b>Antes/depois:</b> mesmo enquadramento, mesma moldura, mesma altura. Se as duas fotos não têm o mesmo padrão, a prova perde força — vira "foto boa vs foto ruim".</div>
+    <div class="rule"><b>Chevron:</b> o "&gt;" da marca em oliva, sangrando pela borda, sempre <b>atrás</b> do conteúdo, opacidade máx. 15%, um por seção. É textura, não ilustração.</div>
+    <div class="rule"><b>Ícones:</b> linear, stroke 2px, cantos suaves, sempre em lima. É o único lugar onde o lima pode se repetir livremente.</div>
+
+    <h4>Movimento</h4>
+    <p class="btn-note">Fade-up de 24px · 500ms · ease-out · stagger de 80ms entre irmãos. Contador animado só nas provas. Sem parallax. <code style="color:var(--lima)">prefers-reduced-motion</code> respeitado — obrigatório.</p>
+  </div>
+</section>
+
+<!-- 05 ESTRUTURA -->
+<section>
+  <div class="wrap">
+    <div class="num">05 — Estrutura</div>
+    <h2>Do site atual para a LP do Pack</h2>
+    <p class="sub">O site do Pék já tem uma espinha que funciona: dor → virada → autoridade → processo → prova → oferta → FAQ. A LP do Pack mantém a espinha e troca o conteúdo. Em destaque, os dois blocos que não existem hoje e são os que mais movem venda.</p>
+
+    <div class="flow">
+      <div class="step"><span class="i">01</span><span><span class="t">Hero</span><br><span class="d">"Seu problema não é falta de treino. É falta de treino certo." + CTA primário. Uma promessa, um botão.</span></span></div>
+      <div class="step"><span class="i">02</span><span><span class="t">Dor</span><br><span class="d">"Treinar sem estratégia é." — 4 bullets de identificação. Fundo azul ardósia.</span></span></div>
+      <div class="step"><span class="i">03</span><span><span class="t">Virada</span><br><span class="d">"A lógica muda tudo." Card azul, texto curto, alto contraste.</span></span></div>
+      <div class="step key"><span class="i">04</span><span><span class="t">Quiz — "Qual é a sua fase?"</span><br><span class="d">NÃO EXISTE HOJE. Diagnóstico de 3 cliques. Quem se autodiagnostica compra mais — e quem descobre que vai evoluir, compra o combo.</span></span></div>
+      <div class="step"><span class="i">05</span><span><span class="t">O método — 3 fases</span><br><span class="d">Cards com escada de intensidade. Fundo grafite.</span></span></div>
+      <div class="step key"><span class="i">06</span><span><span class="t">Tabela comparativa</span><br><span class="d">NÃO EXISTE HOJE. É o pico de desejo da página: mostra o que cada fase entrega e torna o combo visualmente óbvio. É aqui que o lima entra.</span></span></div>
+      <div class="step"><span class="i">07</span><span><span class="t">Autoridade</span><br><span class="d">Pék + provas (+50 alunos, desde 2016, biomecânica). Reaproveita o bloco do site.</span></span></div>
+      <div class="step"><span class="i">08</span><span><span class="t">Prova social</span><br><span class="d">Antes/depois em par + depoimentos escritos.</span></span></div>
+      <div class="step"><span class="i">09</span><span><span class="t">Oferta</span><br><span class="d">3 fases + combo destacado. Padding 128px. Único botão lima da página.</span></span></div>
+      <div class="step"><span class="i">10</span><span><span class="t">Garantia</span><br><span class="d">7 dias, incondicional. Bloco curto, logo abaixo do preço — remove o risco no momento da hesitação.</span></span></div>
+      <div class="step"><span class="i">11</span><span><span class="t">Para quem é / não é</span><br><span class="d">Duas colunas. Também protege o produto: separa o Pack da consultoria 1:1.</span></span></div>
+      <div class="step"><span class="i">12</span><span><span class="t">FAQ</span><br><span class="d">Accordion. Últimas objeções: acesso vitalício, upgrade de fase, equipamento.</span></span></div>
+      <div class="step"><span class="i">13</span><span><span class="t">CTA final + Footer</span><br><span class="d">Repete o preço. Ninguém deveria precisar rolar pra cima pra comprar.</span></span></div>
+    </div>
+
+    <div class="rule" style="margin-top:32px"><b>CTA sticky no mobile</b> a partir da segunda dobra: barra fixa com preço do combo + botão. É onde a maior parte do tráfego vai estar.</div>
+    <div class="rule"><b>Preço aparece 2x:</b> na tabela comparativa e na oferta. Nunca só no fim.</div>
+    <div class="rule"><b>Nunca duas seções azuis seguidas.</b> O ritmo é grafite → ardósia → grafite. Sem alternância, a página vira um bloco só e o olho para de andar.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">PM POWER · Design System da Landing Page — DUO CC Produção e Marketing<br>
+  <span style="opacity:.6">Valores de cor amostrados diretamente dos arquivos de identidade e do site atual.</span></div>
+</footer>
+
+<script>
+document.querySelectorAll('.qopt').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.qopt').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+}));
+</script>
+</body>
+</html>
