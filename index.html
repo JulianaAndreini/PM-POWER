@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método PM Power — Pack de Treinos | Pék Manzano</title>
+<meta name="description" content="Método PM Power: o sistema de treino que o Pék Manzano usa com seus alunos, agora em 3 fases, do iniciante ao avançado.">
+
+<!--
+  Único recurso externo do documento: as fontes da marca (Anton + Poppins),
+  exigidas pela tipografia do Design System. Carregadas com display=swap e
+  com pilha de fallback robusta — a página funciona por completo mesmo se
+  as fontes não carregarem. Todo o restante (CSS, JS, SVG) é autocontido.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  /* ---- PRIMÁRIA ---- */
+  --azul-pm:#084D82;
+  --preto:#000000;
+  --branco:#FFFFFF;
+
+  /* ---- SECUNDÁRIA / SUPERFÍCIES ---- */
+  --grafite:#1D1D1D;
+  --grafite-elevado:#262626;
+  --azul-ardosia:#263B50;
+  --prata:#A6A6A6;
+  --nevoa:#C9CDD2;
+
+  /* ---- SUPORTE / ACENTO ---- */
+  --lima:#E1EB7B;
+  --oliva:#2F3124;
+  --azul-profundo:#063A63;
+  --azul-claro:#2E7BB8;
+  --erro:#E5484D;
+  --desabilitado:#6B6B6B;
+
+  /* ---- RAIO ---- */
+  --r-input:4px; --r-btn:6px; --r-tag:8px; --r-card:16px; --r-hero:20px; --r-pill:999px;
+
+  /* ---- SOMBRA ---- */
+  --sh-sm:0 2px 8px rgba(0,0,0,.40);
+  --sh-md:0 8px 24px rgba(0,0,0,.45);
+  --sh-lg:0 16px 48px rgba(0,0,0,.55);
+  --glow-azul:0 8px 24px rgba(8,77,130,.45);
+  --glow-lima:0 8px 28px rgba(225,235,123,.28);
+
+  /* ---- ESPAÇO (base 8) ---- */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
+
+  --borda:1px solid rgba(255,255,255,.08);
+
+  --font-corpo:'Poppins','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --font-forca:'Anton','Arial Narrow','Haettenschweiler','Impact',sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--grafite);
+  color:var(--nevoa);
+  font-family:var(--font-corpo);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* Foco visível — navegação por teclado */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,.qopt:focus-visible{
+  outline:2px solid var(--lima);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+/* Skip link (acessibilidade) */
+.skip{
+  position:absolute;left:var(--s4);top:-100px;z-index:100;
+  background:var(--lima);color:#0F1211;font-weight:600;
+  padding:12px 20px;border-radius:var(--r-btn);text-decoration:none;
+  transition:top .2s ease;
+}
+.skip:focus{top:var(--s4)}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* ============ TIPOGRAFIA ============ */
+.eyebrow{
+  font-size:13px;font-weight:500;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--prata);
+  display:block;margin-bottom:var(--s4);
+}
+.h-display{
+  font-family:var(--font-forca);
+  font-size:clamp(38px,8vw,72px);line-height:.95;
+  text-transform:uppercase;transform:skewX(-8deg);
+  color:var(--azul-pm);letter-spacing:.01em;
+}
+h1{font-weight:700;font-size:clamp(30px,5.2vw,48px);line-height:1.15;color:var(--branco)}
+h2{font-weight:700;font-size:clamp(26px,3.8vw,36px);line-height:1.2;color:var(--branco);margin-bottom:var(--s5)}
+h3{font-weight:600;font-size:clamp(20px,2.6vw,24px);line-height:1.3;color:var(--branco)}
+.lead{font-weight:400;font-size:clamp(17px,2.2vw,20px);line-height:1.6;color:var(--nevoa);max-width:60ch}
+p{max-width:68ch}
+em{font-style:normal;font-weight:600;color:var(--branco)}
+strong{font-weight:600;color:var(--branco)}
+
+/* ============ CABEÇALHO / NAV ============ */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(0,0,0,.86);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:var(--borda);
+}
+.site-header .wrap{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s4);
+  min-height:64px;
+}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;line-height:1}
+.brand .metodo{font-size:11px;font-weight:300;letter-spacing:.3em;color:var(--prata);text-transform:uppercase}
+.brand .name{
+  font-family:var(--font-forca);font-size:26px;color:var(--azul-pm);
+  text-transform:uppercase;transform:skewX(-8deg);letter-spacing:.02em;
+}
+.nav-cta{display:inline-flex}
+
+/* ============ BOTÕES ============ */
+.btn{
+  font-family:var(--font-corpo);font-weight:600;font-size:15px;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:0 32px;min-height:56px;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border-radius:var(--r-btn);border:none;cursor:pointer;
+  transition:transform .2s ease,background .2s ease,box-shadow .2s ease,border-color .2s ease,color .2s ease;
+  text-decoration:none;text-align:center;
+}
+.btn-1{background:var(--azul-pm);color:var(--branco)}
+.btn-1:hover{background:var(--azul-profundo);transform:translateY(-2px);box-shadow:var(--glow-azul)}
+.btn-2{background:transparent;color:var(--branco);border:1.5px solid rgba(255,255,255,.55)}
+.btn-2:hover{background:rgba(255,255,255,.08);border-color:var(--branco);transform:translateY(-2px)}
+.btn-3{background:var(--lima);color:#0F1211}
+.btn-3:hover{transform:translateY(-2px);box-shadow:var(--glow-lima)}
+.btn-sm{min-height:48px;padding:0 24px;font-size:13px}
+.btn-block{width:100%}
+
+/* Link com sublinhado animado */
+.btn-ghost{
+  background:none;color:var(--branco);padding:6px 0;min-height:44px;
+  display:inline-flex;align-items:center;
+  border-bottom:1px solid transparent;text-transform:none;letter-spacing:0;
+  font-weight:600;
+}
+.btn-ghost:hover{color:var(--lima);border-color:var(--lima)}
+
+/* ============ SEÇÕES / RITMO DE FUNDO ============ */
+main section{padding:var(--s9) 0;position:relative;overflow:hidden}
+.bg-graf{background:var(--grafite)}
+.bg-ard{background:var(--azul-ardosia)}
+.bg-azul{background:var(--azul-pm)}
+.bg-preto{background:var(--preto)}
+.num-tag{
+  font-family:var(--font-forca);font-size:13px;letter-spacing:.2em;
+  color:var(--lima);text-transform:uppercase;display:block;margin-bottom:var(--s3);
+}
+
+/* Chevron de assinatura (textura, atrás do conteúdo) */
+.chev{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.chev svg{position:absolute;opacity:.12}
+.wrap{position:relative;z-index:1}
+
+/* ============ HERO ============ */
+.hero{
+  background:var(--preto);
+  padding:clamp(64px,12vh,120px) 0 clamp(56px,10vh,104px);
+  text-align:center;
+}
+.hero .eyebrow{margin-bottom:var(--s5)}
+.hero h1{max-width:20ch;margin:0 auto var(--s5)}
+.hero .lead{margin:0 auto var(--s7);color:var(--nevoa)}
+.hero .btns{display:flex;flex-wrap:wrap;gap:var(--s4);justify-content:center}
+.hero .microcopy{margin-top:var(--s5);font-size:13px;color:var(--prata);letter-spacing:.02em}
+.hero .h-brand{
+  font-family:var(--font-forca);color:var(--azul-pm);
+  transform:skewX(-8deg);display:inline-block;
+}
+
+/* ============ DOR — bullets ============ */
+.pain-list{list-style:none;display:grid;gap:var(--s3);margin:var(--s6) 0;max-width:640px}
+.pain-list li{
+  display:flex;gap:var(--s4);align-items:flex-start;
+  background:rgba(0,0,0,.20);border:var(--borda);
+  border-left:3px solid var(--erro);
+  border-radius:0 var(--r-tag) var(--r-tag) 0;
+  padding:var(--s4) var(--s5);color:var(--branco);font-weight:500;
+}
+.pain-list li svg{flex-shrink:0;margin-top:2px}
+.pain-close{
+  margin-top:var(--s6);font-size:clamp(18px,2.4vw,22px);
+  line-height:1.5;color:var(--branco);max-width:60ch;font-weight:500;
+}
+
+/* ============ VIRADA — card azul ============ */
+.turn-card{
+  background:var(--azul-pm);border-radius:var(--r-hero);
+  padding:clamp(32px,5vw,64px);box-shadow:var(--sh-lg);
+  max-width:900px;
+}
+.turn-card p{color:rgba(255,255,255,.92);font-size:clamp(17px,2.2vw,20px);line-height:1.6}
+.turn-card p+p{margin-top:var(--s5)}
+
+/* ============ QUIZ ============ */
+.quiz-head{max-width:60ch;margin-bottom:var(--s6)}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s4)}
+.qopt{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);
+  border-radius:var(--r-tag);padding:var(--s5);cursor:pointer;
+  transition:all .18s ease;text-align:left;color:var(--branco);
+  font-family:var(--font-corpo);min-height:88px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.qopt:hover{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.07);transform:translateY(-2px)}
+.qopt.on{border:2px solid var(--lima);background:rgba(8,77,130,.45);padding:calc(var(--s5) - 1px)}
+.qopt strong{font-weight:600;font-size:16px;display:block}
+.qopt small{display:block;color:var(--prata);font-size:13px;margin-top:6px;line-height:1.4}
+.qopt.on small{color:var(--nevoa)}
+.quiz-result{
+  margin-top:var(--s5);padding:var(--s4) var(--s5);
+  border-left:3px solid var(--lima);background:rgba(225,235,123,.06);
+  border-radius:0 var(--r-tag) var(--r-tag) 0;
+  color:var(--nevoa);font-size:15px;min-height:0;
+}
+.quiz-result[hidden]{display:none}
+.quiz-result b{color:var(--branco)}
+
+/* ============ FASES (cards com escada de intensidade) ============ */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--s5)}
+.fase-card{
+  background:var(--grafite-elevado);border:var(--borda);
+  border-radius:var(--r-card);padding:var(--s6);box-shadow:var(--sh-md);
+  display:flex;flex-direction:column;
+}
+.fase-card .bar{height:5px;border-radius:var(--r-pill);margin-bottom:var(--s5)}
+.f1 .bar{background:var(--azul-claro);width:33%}
+.f2 .bar{background:var(--azul-pm);width:66%}
+.f3 .bar{background:var(--lima);width:100%}
+.f3{border-color:rgba(225,235,123,.35)}
+.fase-card .lvl{
+  font-family:var(--font-forca);font-size:13px;letter-spacing:.2em;
+  color:var(--prata);text-transform:uppercase;margin-bottom:var(--s3);
+}
+.fase-card h3{margin-bottom:var(--s3)}
+.fase-card p{color:var(--nevoa);font-size:15px}
+.method-note{
+  margin-top:var(--s7);display:grid;gap:var(--s5);
+  grid-template-columns:1fr;max-width:820px;
+}
+.method-inc{
+  background:rgba(255,255,255,.03);border:var(--borda);
+  border-left:3px solid var(--azul-claro);
+  border-radius:0 var(--r-tag) var(--r-tag) 0;padding:var(--s5);
+  color:var(--nevoa);
+}
+.method-cta{color:var(--branco);font-size:clamp(17px,2.2vw,20px);line-height:1.6}
+
+/* ============ TABELA COMPARATIVA ============ */
+.compare-intro{max-width:60ch;margin-bottom:var(--s6);color:var(--nevoa)}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r-card)}
+table.compare{
+  width:100%;border-collapse:separate;border-spacing:0;
+  min-width:560px;background:var(--grafite-elevado);
+  border:var(--borda);border-radius:var(--r-card);overflow:hidden;
+}
+table.compare caption{
+  text-align:left;color:var(--prata);font-size:13px;
+  padding:0 0 var(--s4);caption-side:top;
+}
+table.compare th,table.compare td{
+  padding:var(--s4) var(--s4);text-align:left;
+  border-bottom:1px solid rgba(255,255,255,.07);vertical-align:middle;
+}
+table.compare thead th{
+  font-size:13px;font-weight:600;letter-spacing:.04em;
+  color:var(--branco);background:rgba(0,0,0,.25);
+}
+table.compare thead th:nth-child(2),
+table.compare thead th:nth-child(3){text-align:center;white-space:nowrap}
+table.compare tbody th{
+  font-weight:400;color:var(--nevoa);font-size:14px;line-height:1.4;
+}
+table.compare td.mark{text-align:center;width:22%}
+.col-combo{background:rgba(8,77,130,.30);border-left:2px solid var(--lima);border-right:2px solid var(--lima)}
+thead .col-combo{color:var(--lima);background:rgba(8,77,130,.55)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+.mk-yes{color:var(--lima);font-weight:700}
+.mk-no{color:var(--desabilitado)}
+.combo-price-row{margin-top:var(--s6);display:flex;flex-wrap:wrap;gap:var(--s4);align-items:center}
+.combo-price-row .from{color:var(--prata);text-decoration:line-through;font-size:15px}
+.combo-price-row .now{
+  font-family:var(--font-forca);font-size:40px;color:var(--lima);
+  transform:skewX(-8deg);display:inline-block;line-height:1;
+}
+
+/* ============ AUTORIDADE ============ */
+.author{display:grid;grid-template-columns:1fr;gap:var(--s7);align-items:center}
+.author-photo{
+  border-radius:var(--r-hero);overflow:hidden;
+  background:linear-gradient(160deg,#2a2f38,#0d1116);
+  border:var(--borda);box-shadow:var(--sh-lg);
+  aspect-ratio:4/5;position:relative;
+  display:flex;align-items:flex-end;
+}
+.author-photo .ovl{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.85));
+}
+.author-photo figcaption{
+  position:relative;z-index:1;padding:var(--s5);
+  color:var(--prata);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+}
+.author-photo .initials{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) skewX(-8deg);
+  font-family:var(--font-forca);font-size:96px;color:rgba(8,77,130,.55);z-index:0;
+}
+.author-body p{color:var(--nevoa)}
+.author-body p+p{margin-top:var(--s5)}
+.author-quote{
+  margin-top:var(--s6);border-left:3px solid var(--lima);
+  border-radius:0 var(--r-tag) var(--r-tag) 0;
+  background:rgba(0,0,0,.20);padding:var(--s5);
+  color:var(--branco);font-size:clamp(17px,2.2vw,20px);line-height:1.55;
+}
+
+/* ============ PROVA / STATS ============ */
+.stats{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s5);
+  text-align:center;margin-bottom:var(--s8);
+}
+.stat .n{
+  font-family:var(--font-forca);font-size:clamp(36px,6vw,48px);
+  color:var(--branco);transform:skewX(-8deg);display:inline-block;line-height:1;
+}
+.stat .n .pre{color:var(--lima)}
+.stat .l{font-size:13px;color:var(--prata);letter-spacing:.04em;margin-top:6px;display:block}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);max-width:720px;margin:0 auto var(--s6)}
+.ba{
+  border-radius:var(--r-card);overflow:hidden;border:var(--borda);
+  aspect-ratio:3/4;position:relative;
+  background:linear-gradient(160deg,#20252c,#0c0f13);
+  display:flex;align-items:flex-end;
+}
+.ba .ovl{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.85))}
+.ba figcaption{
+  position:relative;z-index:1;padding:var(--s4);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--nevoa);
+}
+.ba .tag{
+  position:absolute;top:var(--s3);left:var(--s3);z-index:1;
+  background:rgba(0,0,0,.55);color:var(--prata);
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  padding:4px 10px;border-radius:var(--r-pill);
+}
+.quote{
+  background:rgba(0,0,0,.20);border-left:3px solid var(--lima);
+  border-radius:0 var(--r-tag) var(--r-tag) 0;padding:var(--s5);max-width:760px;margin:0 auto;
+}
+.quote p{color:var(--nevoa);font-size:16px}
+.quote cite{display:block;margin-top:var(--s4);font-style:normal;font-size:13px;color:var(--prata)}
+
+/* ============ OFERTA / PRICING ============ */
+.oferta{padding:var(--s10) 0}
+.pricing{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:var(--s5);align-items:stretch;margin-top:var(--s7);
+}
+.price-card{
+  background:var(--grafite-elevado);border:var(--borda);
+  border-radius:var(--r-card);padding:var(--s6) var(--s5);text-align:center;
+  display:flex;flex-direction:column;
+}
+.price-card .plan{font-size:14px;color:var(--prata);font-weight:600;letter-spacing:.02em;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+.price-card .val{
+  font-family:var(--font-forca);font-size:38px;color:var(--branco);
+  transform:skewX(-8deg);display:inline-block;margin:var(--s3) 0 var(--s2);line-height:1;
+}
+.price-card .old{color:var(--prata);text-decoration:line-through;font-size:14px;margin-bottom:var(--s2)}
+.price-card .save{color:var(--lima);font-size:12px;letter-spacing:.02em;margin-bottom:var(--s3);min-height:1.2em}
+.price-card .btn{margin-top:auto}
+.price-card.combo{
+  background:var(--azul-pm);border:2px solid var(--lima);
+  box-shadow:var(--sh-lg);position:relative;z-index:2;
+}
+.price-card.combo .plan{color:rgba(255,255,255,.85)}
+.price-card.combo .val{color:var(--lima);font-size:46px}
+.badge{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--lima);color:#0F1211;font-size:11px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;padding:6px 16px;
+  border-radius:var(--r-pill);white-space:nowrap;
+}
+.oferta .micro{text-align:center;margin:var(--s6) auto 0;font-size:14px;color:var(--prata);max-width:none}
+
+/* Garantia */
+.garantia{
+  margin:var(--s8) auto 0;max-width:720px;
+  background:var(--grafite-elevado);border:var(--borda);
+  border-left:3px solid var(--lima);
+  border-radius:0 var(--r-card) var(--r-card) 0;
+  padding:var(--s6);display:flex;gap:var(--s5);align-items:center;
+}
+.garantia .shield{flex-shrink:0}
+.garantia h3{margin-bottom:var(--s2)}
+.garantia p{color:var(--nevoa);font-size:15px;margin:0}
+
+/* ============ PARA QUEM É / NÃO É ============ */
+.audience{display:grid;grid-template-columns:1fr;gap:var(--s5)}
+.aud-col{
+  background:var(--grafite-elevado);border:var(--borda);
+  border-radius:var(--r-card);padding:var(--s6);
+}
+.aud-col.yes{border-top:3px solid var(--azul-claro)}
+.aud-col.no{border-top:3px solid var(--desabilitado)}
+.aud-col h3{margin-bottom:var(--s5);font-size:20px}
+.aud-col ul{list-style:none;display:grid;gap:var(--s4)}
+.aud-col li{display:flex;gap:var(--s3);align-items:flex-start;color:var(--nevoa);font-size:15px}
+.aud-col li svg{flex-shrink:0;margin-top:3px}
+
+/* ============ FAQ ============ */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid rgba(255,255,255,.10)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:var(--s5) 0;
+  font-weight:600;font-size:clamp(15px,2vw,17px);color:var(--branco);
+  display:flex;justify-content:space-between;align-items:center;gap:var(--s4);
+  min-height:44px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";font-family:var(--font-forca);color:var(--lima);
+  font-size:24px;line-height:1;transition:transform .25s ease;flex-shrink:0;
+}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .answer{padding:0 0 var(--s5);color:var(--nevoa);font-size:15px;max-width:70ch}
+
+/* ============ CTA FINAL ============ */
+.cta-final{background:var(--azul-pm);text-align:center}
+.cta-final h2{color:var(--branco)}
+.cta-final p{color:rgba(255,255,255,.9);margin:0 auto var(--s6);font-size:clamp(17px,2.2vw,20px)}
+.cta-final .price-line{
+  display:inline-flex;align-items:baseline;gap:var(--s3);
+  margin-bottom:var(--s6);flex-wrap:wrap;justify-content:center;
+}
+.cta-final .from{color:rgba(255,255,255,.7);text-decoration:line-through;font-size:16px}
+.cta-final .now{font-family:var(--font-forca);font-size:52px;color:var(--lima);transform:skewX(-8deg);display:inline-block;line-height:1}
+.cta-final .micro{color:rgba(255,255,255,.8);font-size:13px;margin-top:var(--s5)}
+
+/* ============ FOOTER ============ */
+footer{background:var(--preto);padding:var(--s8) 0;text-align:center;color:var(--prata);font-size:13px}
+footer .brand{justify-content:center;margin-bottom:var(--s4)}
+footer nav{display:flex;flex-wrap:wrap;gap:var(--s5);justify-content:center;margin-bottom:var(--s5)}
+footer nav a{color:var(--prata);text-decoration:none;transition:color .2s}
+footer nav a:hover{color:var(--lima)}
+footer .fine{opacity:.65;max-width:60ch;margin:var(--s3) auto 0}
+
+/* ============ CTA STICKY MOBILE ============ */
+.sticky-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:rgba(0,0,0,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:var(--borda);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
+  display:none;align-items:center;justify-content:space-between;gap:var(--s4);
+  transform:translateY(100%);transition:transform .3s ease;
+}
+.sticky-cta.show{transform:translateY(0)}
+.sticky-cta .sc-price{line-height:1.1}
+.sticky-cta .sc-price small{display:block;font-size:11px;color:var(--prata);letter-spacing:.02em}
+.sticky-cta .sc-price b{font-family:var(--font-forca);font-size:24px;color:var(--lima);transform:skewX(-8deg);display:inline-block}
+.sticky-cta .btn{flex-shrink:0}
+
+/* ============ ANIMAÇÃO — fade up ============ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ RESPONSIVO ============ */
+
+/* Tablet e acima */
+@media(min-width:768px){
+  .method-note{grid-template-columns:1fr 1fr;align-items:center}
+  .author{grid-template-columns:0.8fr 1.2fr}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .audience{grid-template-columns:1fr 1fr}
+}
+
+/* Desktop */
+@media(min-width:1024px){
+  .hero h1{font-size:clamp(40px,4vw,54px)}
+}
+
+/* Mobile (< 768px) */
+@media(max-width:767px){
+  main section{padding:var(--s8) 0}
+  .oferta{padding:var(--s9) 0}
+  .wrap{padding:0 20px}
+  .btn{min-height:52px;width:100%}
+  .hero .btns .btn,.nav-cta.btn{width:auto}
+  .hero .btns{flex-direction:column}
+  .hero .btns .btn{width:100%}
+  .site-header .nav-cta{display:none}
+  .price-card.combo{order:-1}
+  .ba-grid{max-width:420px}
+  .garantia{flex-direction:column;text-align:center;align-items:center}
+  /* CTA sticky só no mobile */
+  .sticky-cta{display:flex}
+  body{padding-bottom:76px}
+}
+
+@media(max-width:400px){
+  .hero .h-brand{display:block}
+}
+
+/* Movimento reduzido — obrigatório */
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .sticky-cta{transition:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ============ CABEÇALHO ============ -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Método PM Power — início">
+      <span class="metodo">Método</span>
+      <span class="name">PM Power</span>
+    </a>
+    <a class="btn btn-1 btn-sm nav-cta" href="#oferta">Quero o método completo</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- 01 · HERO -->
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="chev" aria-hidden="true">
+      <svg width="560" height="560" style="top:-120px;right:-140px" viewBox="0 0 100 100" fill="none">
+        <path d="M20 8 L62 50 L20 92" stroke="#E1EB7B" stroke-width="17" fill="none"/>
+      </svg>
+    </div>
+    <div class="wrap">
+      <span class="eyebrow">Pack de Treinos — Método PM Power</span>
+      <h1 id="hero-title">Seu problema não é falta de treino. É falta de treino certo.</h1>
+      <p class="lead">Método <span class="h-brand">PM Power</span>, o sistema de treino que o Pék Manzano usa com seus alunos, agora em 3 fases, do iniciante ao avançado.</p>
+      <div class="btns">
+        <a class="btn btn-3" href="#oferta">Quero o método completo</a>
+        <a class="btn btn-2" href="#metodo">Ver o método</a>
+      </div>
+      <p class="microcopy">Acesso imediato após a compra • Planilhas + vídeos • Sem mensalidade</p>
+    </div>
+  </section>
+
+  <!-- 02 · DOR -->
+  <section class="bg-ard" aria-labelledby="dor-title">
+    <div class="chev" aria-hidden="true">
+      <svg width="440" height="440" style="bottom:-120px;left:-120px" viewBox="0 0 100 100" fill="none">
+        <path d="M20 8 L62 50 L20 92" stroke="#2F3124" stroke-width="17" fill="none"/>
+      </svg>
+    </div>
+    <div class="wrap reveal">
+      <span class="num-tag">O diagnóstico</span>
+      <h2 id="dor-title">Treinar não é o problema. Treinar sem estratégia é.</h2>
+      <p class="lead">A maioria das pessoas que treina sem resultado não erra por falta de esforço.</p>
+      <p style="color:var(--branco);font-weight:600;margin-top:var(--s5)">Erra porque:</p>
+      <ul class="pain-list">
+        <li>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <span>repete exercícios aleatórios</span>
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <span>copia treino de internet</span>
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <span>faz sempre o mesmo treino, do mesmo jeito, há meses</span>
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <span>não sabe quando (ou como) progredir a carga</span>
+        </li>
+      </ul>
+      <p class="pain-close">Treinar sem planejamento é como dirigir sem destino: você gasta energia, mas <em>não chega a lugar nenhum</em>.</p>
+    </div>
+  </section>
+
+  <!-- 03 · VIRADA -->
+  <section class="bg-graf" aria-labelledby="virada-title">
+    <div class="wrap reveal">
+      <span class="num-tag">A virada</span>
+      <h2 id="virada-title">A lógica muda tudo.</h2>
+      <div class="turn-card">
+        <p><strong>Não existe treino ruim. Existe treino sem lógica de progressão.</strong></p>
+        <p>O Método PM Power foi criado pra resolver exatamente isso: uma estrutura de evolução — não um treino solto, mas um sistema com começo, meio e progressão real.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · QUIZ -->
+  <section class="bg-ard" aria-labelledby="quiz-title">
+    <div class="chev" aria-hidden="true">
+      <svg width="480" height="480" style="top:-140px;right:-140px" viewBox="0 0 100 100" fill="none">
+        <path d="M20 8 L62 50 L20 92" stroke="#2F3124" stroke-width="17" fill="none"/>
+      </svg>
+    </div>
+    <div class="wrap reveal">
+      <span class="num-tag">Diagnóstico rápido</span>
+      <h2 id="quiz-title">Qual é a sua fase?</h2>
+      <p class="quiz-head lead">Três cliques pra descobrir por onde o seu corpo deve começar — e até onde ele pode ir.</p>
+      <div class="quiz" role="group" aria-labelledby="quiz-title">
+        <button type="button" class="qopt" data-fase="Iniciante" data-msg="Comece pela <b>Fase Iniciante — Full Body</b> para criar consistência e base. A trilha completa te leva até a Avançada.">
+          <strong>Nunca treinei sério</strong>
+          <small>ou parei há mais de 6 meses</small>
+        </button>
+        <button type="button" class="qopt" data-fase="Intermediária" data-msg="A <b>Fase Intermediária — Upper/Lower</b> é o seu ponto de virada pra quebrar o platô. Com o pacote completo você já garante a Avançada.">
+          <strong>Treino há 1–2 anos</strong>
+          <small>mas travei no mesmo resultado</small>
+        </button>
+        <button type="button" class="qopt" data-fase="Avançada" data-msg="Vá direto para a <b>Fase Avançada — PM Power</b>: push/pull/legs, força, rest pause e drop set. Treino de atleta.">
+          <strong>Treino pesado</strong>
+          <small>e quero treinar como atleta</small>
+        </button>
+      </div>
+      <p class="quiz-result" id="quiz-result" role="status" aria-live="polite" hidden></p>
+    </div>
+  </section>
+
+  <!-- 05 · O MÉTODO — 3 FASES -->
+  <section class="bg-graf" id="metodo" aria-labelledby="metodo-title">
+    <div class="wrap reveal">
+      <span class="num-tag">O método</span>
+      <h2 id="metodo-title">Método PM Power: 3 fases de evolução</h2>
+      <div class="grid-3">
+        <article class="fase-card fase f1">
+          <div class="bar" aria-hidden="true"></div>
+          <span class="lvl">Fase 01</span>
+          <h3>Fase Iniciante — Full Body</h3>
+          <p>Criar consistência, aprender execução, ativar ganho de massa e redução de gordura. 3x por semana, full body, progressão guiada desde o primeiro treino.</p>
+        </article>
+        <article class="fase-card fase f2">
+          <div class="bar" aria-hidden="true"></div>
+          <span class="lvl">Fase 02</span>
+          <h3>Fase Intermediária — Upper/Lower</h3>
+          <p>Mais volume, mais intensidade. 4x por semana, divisão upper/lower, com drop sets estratégicos para quebrar platô.</p>
+        </article>
+        <article class="fase-card fase f3">
+          <div class="bar" aria-hidden="true"></div>
+          <span class="lvl">Fase 03</span>
+          <h3>Fase Avançada — PM Power</h3>
+          <p>Metodologia completa: aquecimento, séries de força, rest pause e drop set. Divisão push/pull/legs pra quem já treina sério e quer treinar como atleta.</p>
+        </article>
+      </div>
+      <div class="method-note">
+        <p class="method-inc">Cada fase inclui: planilha estruturada, vídeos demonstrativos de cada exercício, orientação de execução e critério claro de quando evoluir de fase.</p>
+        <p class="method-cta">Treino certo não é sobre motivação. É sobre disciplina aplicada com direção. O PM Power existe pra te dar a direção — <em>a disciplina é sua</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · TABELA COMPARATIVA -->
+  <section class="bg-ard" aria-labelledby="compare-title">
+    <div class="chev" aria-hidden="true">
+      <svg width="520" height="520" style="bottom:-160px;right:-140px" viewBox="0 0 100 100" fill="none">
+        <path d="M20 8 L62 50 L20 92" stroke="#2F3124" stroke-width="17" fill="none"/>
+      </svg>
+    </div>
+    <div class="wrap reveal">
+      <span class="num-tag">O que você leva</span>
+      <h2 id="compare-title">Escolha sua fase — ou leve as 3 e economize</h2>
+      <p class="compare-intro">Cada fase é vendida separadamente, com tudo que você precisa pra aplicar aquele nível. E como o corpo evolui, existe a opção de levar as 3 fases juntas, com desconto, garantindo o caminho completo desde já.</p>
+
+      <div class="table-scroll">
+        <table class="compare">
+          <caption>Comparativo: o que vem em cada fase (Iniciante / Intermediário / Avançado) e no pacote completo (3 fases).</caption>
+          <thead>
+            <tr>
+              <th scope="col">O que está incluído</th>
+              <th scope="col">Cada fase</th>
+              <th scope="col" class="col-combo">Pacote Completo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Planilha de treino estruturada daquela fase</th>
+              <td class="mark"><span class="mk-yes" aria-label="Incluído">✓</span></td>
+              <td class="mark col-combo"><span class="mk-yes" aria-label="Incluído">✓</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Vídeos demonstrativos de execução de cada exercício</th>
+              <td class="mark"><span class="mk-yes" aria-label="Incluído">✓</span></td>
+              <td class="mark col-combo"><span class="mk-yes" aria-label="Incluído">✓</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Divisão de treino por objetivo (ganho de massa / perda de gordura)</th>
+              <td class="mark"><span class="mk-yes" aria-label="Incluído">✓</span></td>
+              <td class="mark col-combo"><span class="mk-yes" aria-label="Incluído">✓</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Orientação de aquecimento, mobilidade e execução</th>
+              <td class="mark"><span class="mk-yes" aria-label="Incluído">✓</span></td>
+              <td class="mark col-combo"><span class="mk-yes" aria-label="Incluído">✓</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Critério claro de quando você está pronto pra evoluir de fase</th>
+              <td class="mark"><span class="mk-yes" aria-label="Incluído">✓</span></td>
+              <td class="mark col-combo"><span class="mk-yes" aria-label="Incluído">✓</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Economia em relação à compra separada</th>
+              <td class="mark"><span class="mk-no" aria-label="Não incluído">—</span></td>
+              <td class="mark col-combo"><span class="mk-yes" aria-label="Incluído">✓</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Acesso às 3 fases desde já — sem precisar comprar de novo quando evoluir</th>
+              <td class="mark"><span class="mk-no" aria-label="Não incluído">—</span></td>
+              <td class="mark col-combo"><span class="mk-yes" aria-label="Incluído">✓</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Trilha de progressão contínua, sem interrupção entre uma fase e outra</th>
+              <td class="mark"><span class="mk-no" aria-label="Não incluído">—</span></td>
+              <td class="mark col-combo"><span class="mk-yes" aria-label="Incluído">✓</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="combo-price-row">
+        <span class="from">De R$ 201</span>
+        <span class="now">R$ 147</span>
+        <a class="btn btn-3" href="#oferta">Quero as 3 fases e economizar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · AUTORIDADE -->
+  <section class="bg-graf" aria-labelledby="pek-title">
+    <div class="wrap reveal">
+      <span class="num-tag">Sobre o Pék</span>
+      <h2 id="pek-title">Quem criou o método</h2>
+      <div class="author">
+        <figure class="author-photo">
+          <span class="initials" aria-hidden="true">PM</span>
+          <span class="ovl" aria-hidden="true"></span>
+          <figcaption>Pék Manzano · Personal Trainer</figcaption>
+        </figure>
+        <div class="author-body">
+          <p>Personal Trainer desde 2016, especialista em treino para homens 30-50 anos. Especialização em Biomecânica e Fisiologia do Exercício. Já acompanhou pessoalmente mais de 50 alunos com essa mesma lógica de treino.</p>
+          <p class="author-quote">Não é sobre um treino perfeito. É sobre disciplina aplicada com direção certa — isso muda o corpo e muda a forma como você se enxerga.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · PROVA SOCIAL -->
+  <section class="bg-ard" aria-labelledby="prova-title">
+    <div class="wrap reveal">
+      <span class="num-tag">Prova</span>
+      <h2 id="prova-title">Resultado de quem já treina com o Pék</h2>
+
+      <div class="stats" id="stats">
+        <div class="stat"><span class="n" data-count="50" data-prefix="+">+50</span><span class="l">alunos acompanhados</span></div>
+        <div class="stat"><span class="n" data-count="2016" data-raw="1">2016</span><span class="l">personal desde</span></div>
+        <div class="stat"><span class="n" data-count="3">3</span><span class="l">fases de evolução</span></div>
+        <div class="stat"><span class="n" data-count="7">7</span><span class="l">dias de garantia</span></div>
+      </div>
+
+      <div class="ba-grid" role="group" aria-label="Comparativo antes e depois">
+        <figure class="ba">
+          <span class="tag">Antes</span>
+          <span class="ovl" aria-hidden="true"></span>
+          <figcaption>Ponto de partida</figcaption>
+        </figure>
+        <figure class="ba">
+          <span class="tag">Depois</span>
+          <span class="ovl" aria-hidden="true"></span>
+          <figcaption>Com o método aplicado</figcaption>
+        </figure>
+      </div>
+
+      <blockquote class="quote">
+        <p>Não é treino genérico de internet. É a lógica que o Pék usa com os alunos que ele acompanha pessoalmente — organizada pra você aplicar sozinho, na ordem certa.</p>
+        <cite>Diferencial do Método PM Power</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 09 · OFERTA + 10 · GARANTIA -->
+  <section class="bg-graf oferta" id="oferta" aria-labelledby="oferta-title">
+    <div class="wrap reveal">
+      <span class="num-tag">Oferta e preço</span>
+      <h2 id="oferta-title">Escolha como quer começar</h2>
+      <p class="lead">Cada fase por R$ 67 — ou leve as 3 no pacote completo por R$ 147 e garanta a trilha inteira desde já.</p>
+
+      <div class="pricing">
+        <article class="price-card">
+          <span class="plan">Fase Iniciante</span>
+          <span class="val">R$ 67</span>
+          <span class="save" aria-hidden="true"></span>
+          <a class="btn btn-1 btn-block btn-sm" href="#" aria-label="Quero só a Fase Iniciante por 67 reais">Quero só a Fase Iniciante — R$ 67</a>
+        </article>
+        <article class="price-card">
+          <span class="plan">Fase Intermediário</span>
+          <span class="val">R$ 67</span>
+          <span class="save" aria-hidden="true"></span>
+          <a class="btn btn-1 btn-block btn-sm" href="#" aria-label="Quero só a Fase Intermediário por 67 reais">Quero só a Fase Intermediário — R$ 67</a>
+        </article>
+        <article class="price-card combo">
+          <span class="badge">Mais escolhido</span>
+          <span class="plan">Pacote Completo — as 3 fases</span>
+          <span class="old">De R$ 201</span>
+          <span class="val">R$ 147</span>
+          <span class="save">economia de R$ 54 + trilha completa de evolução já garantida</span>
+          <a class="btn btn-3 btn-block btn-sm" href="#" aria-label="Quero as 3 fases e economizar por 147 reais">Quero as 3 fases e economizar — R$ 147</a>
+        </article>
+        <article class="price-card">
+          <span class="plan">Fase Avançado</span>
+          <span class="val">R$ 67</span>
+          <span class="save" aria-hidden="true"></span>
+          <a class="btn btn-1 btn-block btn-sm" href="#" aria-label="Quero só a Fase Avançado por 67 reais">Quero só a Fase Avançado — R$ 67</a>
+        </article>
+      </div>
+      <p class="micro">Acesso imediato após a compra • Planilhas + vídeos • Sem mensalidade</p>
+
+      <div class="garantia">
+        <svg class="shield" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#E1EB7B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/>
+        </svg>
+        <div>
+          <h3>Risco zero</h3>
+          <p>Garantia incondicional de 7 dias. Se não for pra você, devolvemos 100% do valor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · PARA QUEM É / NÃO É -->
+  <section class="bg-ard" aria-labelledby="quem-title">
+    <div class="wrap reveal">
+      <span class="num-tag">Antes de comprar</span>
+      <h2 id="quem-title">Pra quem é — e pra quem não é</h2>
+      <div class="audience">
+        <div class="aud-col yes">
+          <h3>Para quem é:</h3>
+          <ul>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E7BB8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Treina (ou vai treinar) em academia e quer parar de treinar no achismo</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E7BB8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Já tentou treino pronto de internet e não teve resultado</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E7BB8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Quer saber exatamente quando e como progredir</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E7BB8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Quer treinar com a mesma lógica de um personal, sem o custo de um</span>
+            </li>
+          </ul>
+        </div>
+        <div class="aud-col no">
+          <h3>Para quem não é:</h3>
+          <ul>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              <span>Quem não treina e busca milagre sem esforço</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              <span>Quem quer resultado sem constância</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              <span>Quem procura acompanhamento individual — isso é consultoria 1:1, outro produto</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · FAQ -->
+  <section class="bg-graf" aria-labelledby="faq-title">
+    <div class="wrap reveal">
+      <span class="num-tag">Dúvidas</span>
+      <h2 id="faq-title">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Preciso de equipamento especial?</summary>
+          <p class="answer">Não. O treino é feito pra academia convencional, com os equipamentos que você já tem acesso.</p>
+        </details>
+        <details>
+          <summary>Serve pra iniciante que nunca treinou?</summary>
+          <p class="answer">Sim. O pacote começa na fase iniciante e evolui com você.</p>
+        </details>
+        <details>
+          <summary>É acompanhamento individual com o Pék?</summary>
+          <p class="answer">Não. É o método estruturado em planilha e vídeo. Pra acompanhamento individual, existe a consultoria 1:1.</p>
+        </details>
+        <details>
+          <summary>Por quanto tempo tenho acesso?</summary>
+          <p class="answer">Acesso vitalício ao material.</p>
+        </details>
+        <details>
+          <summary>Serve pra mulheres também?</summary>
+          <p class="answer">Sim, o pacote tem versão para público feminino e masculino.</p>
+        </details>
+        <details>
+          <summary>Posso comprar só uma fase e as outras depois?</summary>
+          <p class="answer">Sim. Cada fase é vendida separadamente. Mas se você já sabe que vai evoluir, o pacote completo sai mais em conta do que comprar uma por uma ao longo do tempo.</p>
+        </details>
+        <details>
+          <summary>Se eu comprar uma fase e depois quiser o pacote completo, pago de novo por ela?</summary>
+          <p class="answer">Fale com o suporte — normalmente é possível pagar só a diferença pra completar o pacote.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · CTA FINAL -->
+  <section class="cta-final" aria-labelledby="cta-title">
+    <div class="chev" aria-hidden="true">
+      <svg width="600" height="600" style="top:-160px;left:-160px" viewBox="0 0 100 100" fill="none">
+        <path d="M20 8 L62 50 L20 92" stroke="#E1EB7B" stroke-width="17" fill="none"/>
+      </svg>
+    </div>
+    <div class="wrap reveal">
+      <h2 id="cta-title">Treino certo não é sorte. É direção.</h2>
+      <p>Leve as 3 fases e garanta a trilha completa de evolução desde já.</p>
+      <div class="price-line">
+        <span class="from">De R$ 201</span>
+        <span class="now">R$ 147</span>
+      </div>
+      <div>
+        <a class="btn btn-3" href="#" aria-label="Quero as 3 fases e economizar por 147 reais">Quero as 3 fases e economizar — R$ 147</a>
+      </div>
+      <p class="micro">Acesso imediato após a compra • Planilhas + vídeos • Sem mensalidade • Garantia de 7 dias</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ RODAPÉ ============ -->
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Método PM Power — voltar ao topo">
+      <span class="metodo">Método</span>
+      <span class="name">PM Power</span>
+    </a>
+    <nav aria-label="Navegação do rodapé">
+      <a href="#metodo">O método</a>
+      <a href="#oferta">Oferta</a>
+      <a href="#faq-title">FAQ</a>
+    </nav>
+    <p>PM Power · Pack de Treinos · Pék Manzano — DUO CC Produção e Marketing</p>
+    <p class="fine">Treino certo não é sobre motivação. É sobre disciplina aplicada com direção.</p>
+  </div>
+</footer>
+
+<!-- ============ CTA STICKY (mobile) ============ -->
+<div class="sticky-cta" id="stickyCta" aria-hidden="true">
+  <span class="sc-price">
+    <small>Pacote Completo · 3 fases</small>
+    <b>R$ 147</b>
+  </span>
+  <a class="btn btn-3 btn-sm" href="#oferta" tabindex="-1">Quero as 3 fases</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Quiz: seleção de card ---- */
+  var opts = document.querySelectorAll('.qopt');
+  var result = document.getElementById('quiz-result');
+  opts.forEach(function(btn){
+    btn.setAttribute('aria-pressed','false');
+    btn.addEventListener('click', function(){
+      opts.forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-pressed','false'); });
+      btn.classList.add('on');
+      btn.setAttribute('aria-pressed','true');
+      if(result){
+        result.innerHTML = btn.getAttribute('data-msg');
+        result.hidden = false;
+      }
+    });
+  });
+
+  /* ---- Fade-up com stagger via IntersectionObserver ---- */
+  var reveals = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var el = e.target;
+          var kids = el.parentElement ? Array.prototype.slice.call(el.parentElement.querySelectorAll('.reveal')) : [el];
+          var idx = kids.indexOf(el);
+          el.style.transitionDelay = (Math.max(0, idx) * 80) + 'ms';
+          el.classList.add('in');
+          io.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---- Contador animado (só nas provas) ---- */
+  var counters = document.querySelectorAll('.n[data-count]');
+  function animateCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var raw = el.getAttribute('data-raw') === '1';   // 2016 = ano, sem separador
+    var prefix = el.getAttribute('data-prefix') || '';
+    if(reduce){ el.textContent = prefix + (raw ? target : target.toLocaleString('pt-BR')); return; }
+    var dur = 1100, start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = Math.round(eased * target);
+      el.textContent = prefix + (raw ? val : val.toLocaleString('pt-BR'));
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window && !reduce){
+    var statsObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ animateCount(e.target); statsObs.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function(c){ statsObs.observe(c); });
+  }
+
+  /* ---- CTA sticky mobile: aparece após a 2ª dobra ---- */
+  var sticky = document.getElementById('stickyCta');
+  var hero = document.getElementById('inicio');
+  var oferta = document.getElementById('oferta');
+  if(sticky && hero){
+    var showSticky = function(show){
+      sticky.classList.toggle('show', show);
+      sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
+      var link = sticky.querySelector('a');
+      if(link) link.tabIndex = show ? 0 : -1;
+    };
+    if('IntersectionObserver' in window){
+      // esconde enquanto o hero está visível
+      var heroObs = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ showSticky(!e.isIntersecting); });
+      }, { threshold: 0.15 });
+      heroObs.observe(hero);
+      // some quando a própria oferta está na tela (evita redundância)
+      if(oferta){
+        var ofObs = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){ if(e.isIntersecting) showSticky(false); });
+        }, { threshold: 0.2 });
+        ofObs.observe(oferta);
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>
